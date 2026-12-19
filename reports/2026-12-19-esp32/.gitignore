@@ -1,0 +1,7 @@
+firmware/src/private.h
+firmware/.pio/
+firmware/measurements/
+__pycache__/
+.env
+*.bin
+analysis/recomputed.csv

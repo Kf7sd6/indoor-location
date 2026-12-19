@@ -1,0 +1,7 @@
+#pragma once
+constexpr char hotspot[] = "";
+constexpr char hotspotPassword[] = "";
+constexpr char uploadKey[] = "";
+constexpr char password[] = "";
+constexpr char eventsUrl[] = "https://example.invalid/api/events";
+static_assert(sizeof(password)>=9 && sizeof(password)<=64, "Set the ESP32-Rooms password");
