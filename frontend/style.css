@@ -1,0 +1,311 @@
+html,body{margin:0;background:#f7f3ec}
+
+#school-presence-display {
+  color-scheme: light;
+  --sf-ink: #1c1915;
+  --sf-muted: #6f675e;
+  --sf-line: #e3d9cc;
+  --sf-paper: #f7f3ec;
+  --sf-card: #fffdf9;
+  --sf-teal: #0f6e73;
+  --sf-teal-soft: #e5f3f2;
+  --sf-ok: #d5ebe3;
+  --sf-warn: #f3dd9a;
+  --sf-over: #f0b2a8;
+  --sf-empty: #f3efe8;
+  --sf-danger: #8d3418;
+  --sf-shadow: 0 10px 30px rgba(60, 42, 20, 0.06);
+  --sf-sans: "Manrope", "Segoe UI", sans-serif;
+}
+
+
+#school-presence-display * { box-sizing: border-box; }
+#school-presence-display { margin: 0; background: var(--sf-paper); color: var(--sf-ink); font: 14px/1.45 var(--sf-sans); }
+#school-presence-display h1, #school-presence-display h2, #school-presence-display h3, #school-presence-display p { margin: 0; }
+#school-presence-display h1, #school-presence-display h2, #school-presence-display h3, #school-presence-display .search, #school-presence-display summary, #school-presence-display th, #school-presence-display #search, #school-presence-display .stats, #school-presence-display .stat strong { color: #1c1915; -webkit-text-fill-color: currentColor; opacity: 1; }
+#school-presence-display h1 { font-size: clamp(27px, 3vw, 40px); line-height: 1.15; letter-spacing: -.05em; }
+#school-presence-display h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.035em; }
+#school-presence-display h3 { font-size: 15px; }
+#school-presence-display button, #school-presence-display input { font: inherit; color: inherit; }
+#school-presence-display button { cursor: pointer; border: 1px solid var(--sf-line); border-radius: 6px; background: var(--sf-card); padding: 7px 12px; font-weight: 600; }
+#school-presence-display button:hover { background: var(--sf-paper); }
+#school-presence-display button:disabled { opacity: .5; cursor: default; }
+#school-presence-display button:focus-visible, #school-presence-display input:focus-visible, #school-presence-display summary:focus-visible { outline: 2px solid var(--sf-teal); outline-offset: 2px; }
+#school-presence-display .page { max-width: 1580px; margin: auto; padding: clamp(16px, 2.6vw, 40px); }
+#school-presence-display header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; padding-bottom: 18px; border-bottom: 1px solid var(--sf-line); }
+#school-presence-display .stats { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 0; }
+#school-presence-display .stat { padding: 0 16px; border-left: 1px solid var(--sf-line); line-height: 1.2; }
+#school-presence-display .stat:first-child { border: 0; padding-left: 0; }
+#school-presence-display .stat:last-child { padding-right: 0; }
+#school-presence-display .stat span { display: block; color: #514a42; -webkit-text-fill-color: currentColor; opacity: 1; font-size: 12px; }
+#school-presence-display .stat strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+#school-presence-display .stat.hot strong { color: var(--sf-danger); }
+#school-presence-display .toolbar, #school-presence-display .transport, #school-presence-display .speeds { display: flex; align-items: center; flex-wrap: wrap; }
+#school-presence-display .toolbar { gap: 8px 18px; margin: 14px 0 22px; }
+#school-presence-display .transport { gap: 6px; }
+#school-presence-display .primary, #school-presence-display .speeds button[aria-pressed="true"] { background: var(--sf-ink); color: var(--sf-card); border-color: var(--sf-ink); }
+#school-presence-display .primary:hover { background: #39342e; }
+#school-presence-display .speeds { gap: 2px; border-left: 1px solid var(--sf-line); padding-left: 16px; }
+#school-presence-display .speeds button { padding: 5px 9px; border-color: transparent; background: transparent; font-variant-numeric: tabular-nums; }
+#school-presence-display .speeds button:hover { border-color: var(--sf-line); }
+#school-presence-display main > .board { grid-area: plans; }
+#school-presence-display main > aside { grid-area: inspector; }
+#school-presence-display .map-status { grid-area: notices; min-width: 0; }
+#school-presence-display .queue-notice { margin-top: 8px; padding: 0 14px; background: var(--sf-card); border: 1px solid var(--sf-line); border-radius: 8px; }
+#school-presence-display .queue-head, #school-presence-display .queue-route { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: baseline; gap: 12px; }
+#school-presence-display .queue-head { padding: 9px 0 7px; }
+#school-presence-display .queue-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+#school-presence-display .queue-head h3::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 7px; vertical-align: -1px; border-radius: 2px; background: #a15c00; }
+#school-presence-display .queue-head > span { color: #514a42; font-size: 12px; }
+#school-presence-display .queue-routes { margin: 0; padding: 0; list-style: none; }
+#school-presence-display .queue-route { padding: 6px 0; border-top: 1px solid var(--sf-line); font-size: 13px; }
+#school-presence-display .queue-path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+#school-presence-display .queue-arrow { color: var(--sf-muted); }
+#school-presence-display .queue-count { text-align: right; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+#school-presence-display .alert { padding: 6px 10px; border-left: 3px solid; line-height: 20px; }
+#school-presence-display .alert.danger { background: #f8d4cc; color: #7a2618; }
+#school-presence-display main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(255px, 23vw, 322px); column-gap: 18px; grid-template-areas: "plans inspector" "notices inspector" ". inspector"; grid-template-rows: auto auto 1fr; align-items: start; }
+#school-presence-display .board, #school-presence-display aside { background: var(--sf-card); border: 1px solid var(--sf-line); border-radius: 9px; min-width: 0; }
+#school-presence-display .board-head { padding: 18px 20px 16px; }
+#school-presence-display .board-head p { margin-top: 4px; font-size: 13px; color: var(--sf-muted); }
+#school-presence-display .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 18px; }
+#school-presence-display .swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sf-muted); }
+#school-presence-display .swatch i { width: 16px; height: 12px; border-radius: 2px; }
+#school-presence-display .swatch i.empty { background: #D0D0D0; border: 1.5px dashed #666666; }
+#school-presence-display .swatch i.ok { background: #EDEBEE; border: 1px solid #160C0D; }
+#school-presence-display .swatch i.warn { background: #EDEBEE; border: 1.5px dashed #F4D654; }
+#school-presence-display .swatch i.over { background: #EDEBEE; border: 2px solid #DA6263; }
+
+#school-presence-display .zone { stroke: none; cursor: pointer; }
+#school-presence-display .zone.empty { fill: #D0D0D0; }
+#school-presence-display .zone.ok, #school-presence-display .zone.warn, #school-presence-display .zone.over { fill: #EDEBEE; }
+#school-presence-display .zone-stroke { fill: none; pointer-events: none; }
+#school-presence-display .zone-stroke.empty { stroke: #666666; stroke-width: 2.2; stroke-dasharray: 7 5; }
+#school-presence-display .zone-stroke.warn { stroke: #F4D654; stroke-width: 2.6; stroke-dasharray: 7 5; }
+#school-presence-display .zone-stroke.over { stroke: #DA6263; stroke-width: 2.8; }
+#school-presence-display .scale-label { font: 600 11px Manrope, "Segoe UI", sans-serif; fill: #160C0D; pointer-events: none; }
+#school-presence-display .wall { stroke: #160C0D; stroke-width: 3.2; stroke-linecap: square; pointer-events: none; }
+#school-presence-display .tag { stroke: #fffdf9; stroke-width: 1.4; cursor: pointer; }
+#school-presence-display .tag.sel { stroke: #0f6e73; stroke-width: 2.4; }
+#school-presence-display .tag.wait { stroke: #a15c00; stroke-width: 2.4; }
+
+#school-presence-display aside { padding: 16px; }
+#school-presence-display .search { display: block; margin-bottom: 8px; font-size: 18px; line-height: 1.25; font-weight: 700; }
+#school-presence-display #search { width: 100%; min-width: 0; border: 1px solid var(--sf-line); border-radius: 5px; padding: 8px 10px; background: white; }
+#school-presence-display #search::placeholder { color: #514a42; -webkit-text-fill-color: currentColor; opacity: 1; }
+#school-presence-display #back { margin-top: 12px; font-size: 13px; padding: 4px 0; color: var(--sf-teal); border: 0; background: transparent; }
+#school-presence-display .panel-title { font-size: 16px; margin: 16px 0 8px; }
+#school-presence-display .room-row, #school-presence-display .person-row { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; border-top: 1px solid var(--sf-line); border-radius: 0; text-align: left; padding: 9px 0; }
+#school-presence-display .room-row:hover, #school-presence-display .person-row:hover { background: var(--sf-paper); }
+#school-presence-display .row-value { margin-left: auto; color: var(--sf-muted); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#school-presence-display .room-row, #school-presence-display .person-row { font-size: 13px; }
+#school-presence-display .pager { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; color: var(--sf-muted); font-size: 12px; }
+#school-presence-display .pager button { padding: 4px 8px; }
+#school-presence-display .who { margin: 8px 0 2px; font-size: 22px; }
+#school-presence-display .where, #school-presence-display .meta { color: var(--sf-muted); font-size: 13px; }
+#school-presence-display .meta { margin-top: 8px; }
+#school-presence-display .pill { display: inline-block; border-radius: 4px; margin: 7px 0; padding: 2px 7px; font-size: 12px; }
+#school-presence-display .pill.empty { background: #D0D0D0; }
+#school-presence-display .pill.ok { background: #EDEBEE; }
+#school-presence-display .pill.warn { background: #EDEBEE; box-shadow: inset 0 0 0 2px #F4D654; }
+#school-presence-display .pill.over { background: #EDEBEE; box-shadow: inset 0 0 0 2px #DA6263; }
+
+
+#school-presence-display .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin: 6px 0; font-size: 13px; }
+#school-presence-display .kv span { color: var(--sf-muted); }
+#school-presence-display .kv b { text-align: right; font-variant-numeric: tabular-nums; }
+#school-presence-display .person-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(61px, 1fr)); gap: 4px; }
+#school-presence-display .person-grid button { padding: 5px 3px; font-size: 12px; }
+#school-presence-display .wait { color: #8a5a00; }
+#school-presence-display details { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--sf-line); }
+#school-presence-display summary { cursor: pointer; font-weight: 700; }
+#school-presence-display .timeline { margin: 7px 0 0; padding: 0; list-style: none; }
+#school-presence-display .timeline li { font-size: 13px; padding: 3px 0; }
+#school-presence-display .timeline time { margin-right: 8px; color: var(--sf-muted); }
+#school-presence-display .rssi { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+#school-presence-display .rssi th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+#school-presence-display .rssi td { padding: 3px 0; border-top: 1px solid #f0e9de; }
+#school-presence-display .rssi td.num { text-align: right; font-variant-numeric: tabular-nums; }
+#school-presence-display .here { color: var(--sf-teal); font-weight: 750; }
+
+
+#school-presence-display .ui-icon { width: 18px; height: 18px; flex: none; display: block; pointer-events: none; }
+#school-presence-display .transport button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#school-presence-display #btnPlay .pause-icon, #school-presence-display #btnPlay[data-running="true"] .play-icon { display: none; }
+#school-presence-display #btnPlay[data-running="true"] .pause-icon { display: block; }
+#school-presence-display .search-field { position: relative; }
+#school-presence-display .search-field .ui-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--sf-muted); }
+#school-presence-display .search-field #search { padding-left: 39px; }
+#school-presence-display .roster-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#school-presence-display .roster-head > span { color: #514a42; font-size: 13px; }
+#school-presence-display .rssi th:last-child { text-align: right; }
+
+#school-presence-display .page { max-width: 1920px; padding: 28px 40px; }
+#school-presence-display header { padding-bottom: 18px; align-items: center; }
+#school-presence-display h1 { font-size: 40px; letter-spacing: -.045em; }
+#school-presence-display .stats { gap: 0; }
+#school-presence-display .stat { padding: 0 22px; min-width: 108px; }
+#school-presence-display .stat:first-child { min-width: 154px; }
+#school-presence-display .stat:last-child { min-width: 138px; }
+#school-presence-display .stat span { font-size: 14px; }
+#school-presence-display .stat strong { display: block; font-size: 20px; margin-top: 3px; }
+#school-presence-display .toolbar { margin: 16px 0 20px; gap: 16px; }
+#school-presence-display .transport { gap: 8px; }
+#school-presence-display .transport button { min-height: 42px; padding: 0 16px; font-size: 16px; }
+#school-presence-display .transport .primary { min-width: 115px; }
+#school-presence-display .transport .ui-icon, #school-presence-display .search-field .ui-icon { width: 20px; height: 20px; }
+#school-presence-display .speeds { padding: 3px; gap: 2px; border: 1px solid var(--sf-line); border-radius: 7px; background: var(--sf-card); }
+#school-presence-display .speeds button { min-width: 46px; height: 34px; padding: 0 9px; font-size: 15px; border-radius: 4px; }
+#school-presence-display main { grid-template-columns: minmax(0, 1fr) 404px; column-gap: 22px; }
+#school-presence-display .board-head { padding: 18px 22px 14px; }
+#school-presence-display .board-head h2, #school-presence-display .search { font-size: 22px; line-height: 1.22; letter-spacing: -.025em; }
+#school-presence-display .board-head p { font-size: 15px; margin-top: 5px; }
+#school-presence-display .legend { padding: 13px 22px; gap: 10px 24px; }
+#school-presence-display .swatch { font-size: 15px; gap: 8px; }
+#school-presence-display .swatch i { width: 19px; height: 14px; }
+#school-presence-display aside { padding: 18px 20px; }
+#school-presence-display .search { margin: 0 0 10px; }
+#school-presence-display #search { font-size: 16px; height: 42px; }
+#school-presence-display .panel-title { font-size: 18px; margin: 18px 0 8px; }
+#school-presence-display .roster-head > span { font-size: 14px; }
+#school-presence-display .room-row, #school-presence-display .person-row { font-size: 16px; min-height: 45px; padding: 9px 0; }
+#school-presence-display .room-row { display: grid; grid-template-columns: 19px minmax(0, 1fr) max-content; column-gap: 10px; }
+#school-presence-display .row-value { color: #514a42; font-variant-numeric: tabular-nums; }
+#school-presence-display .who { font-size: 25px; }
+#school-presence-display .where, #school-presence-display .meta { font-size: 15px; }
+#school-presence-display .kv { font-size: 15px; gap: 0 12px; }
+#school-presence-display .kv span, #school-presence-display .kv b { padding: 4px 0; border-bottom: 1px solid var(--sf-line); }
+#school-presence-display .person-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#school-presence-display .person-grid button { min-height: 32px; font-size: 14px; }
+#school-presence-display .rssi { font-size: 15px; }
+#school-presence-display #detail details { margin-top: 9px; padding-top: 6px; }
+#school-presence-display .rssi td { padding: 4px 0; }
+#school-presence-display .rssi th { font-size: 13px; text-transform: none; letter-spacing: 0; }
+#school-presence-display summary { font-size: 16px; }
+#school-presence-display .timeline li { display: grid; grid-template-columns: 58px 1fr; gap: 6px; padding: 1px 0; font-size: 14px; }
+#school-presence-display .timeline time { margin: 0; font-variant-numeric: tabular-nums; }
+#school-presence-display .queue-notice { margin-top: 10px; padding: 0 20px; }
+#school-presence-display .queue-head { padding: 10px 0 8px; }
+#school-presence-display .queue-head h3 { font-size: 17px; }
+#school-presence-display .queue-head > span { font-size: 14px; }
+#school-presence-display .queue-route { min-height: 32px; padding: 4px 0; font-size: 15px; }
+#school-presence-display .queue-path { gap: 3px 10px; }
+
+#school-presence-display [hidden] {display:none!important}
+#school-presence-display {max-width:1920px;margin:0 auto}
+#school-presence-display .page {width:100%;padding:clamp(16px,2.55vh,28px) clamp(20px,2.1vw,40px) 12px}
+#school-presence-display main {grid-template-columns:minmax(0,1fr) clamp(310px,21.1vw,404px)}
+#school-presence-display .board-head {position:relative}
+#school-presence-display .address {position:absolute;right:22px;top:21px;color:#514a42;font-size:16px;font-weight:600}
+#school-presence-display .plans {border-block:1px solid var(--sf-line)}
+#school-presence-display #map {display:block;width:100%;height:clamp(418px,calc(100dvh - 464px),min(710px,38vw));user-select:none;touch-action:manipulation}
+#school-presence-display .zid {font:700 18px var(--sf-sans);fill:#160C0D;pointer-events:none}
+#school-presence-display .zid .area {font-size:16px;font-weight:500;fill:#514a42}
+#school-presence-display .zone:focus {outline:none}
+#school-presence-display .zone:focus-visible {stroke:var(--sf-teal);stroke-width:3}
+#school-presence-display .motion {cursor:pointer;outline:none}
+#school-presence-display .motion:focus-visible .focus-ring {stroke:var(--sf-teal)}
+#school-presence-display .tag {stroke-width:1.55}
+#school-presence-display .tag.wait {stroke-width:2.1}
+#school-presence-display .tag.sel {stroke:#fffdf9}
+#school-presence-display .stat {min-width:110px}
+#school-presence-display .stat:last-child {min-width:116px}
+#school-presence-display .stat:first-child {min-width:195px}
+#school-presence-display .stat strong {white-space:nowrap}
+#school-presence-display #seek {margin-left:auto;max-width:430px;min-width:125px;flex:1;accent-color:var(--sf-teal);cursor:pointer;height:24px}
+#school-presence-display .room-row .swatch i {flex-shrink:0}
+#school-presence-display .room-row.active {background:#e5f3f2}
+#school-presence-display .pager {font-size:14px}
+#school-presence-display .pager button {min-width:40px}
+#school-presence-display .pill {font-size:14px}
+#school-presence-display .person-grid button {font-variant-numeric:tabular-nums}
+#school-presence-display .alert {border-radius:4px;margin-top:8px;font-size:15px}
+#school-presence-display #back {font-size:15px}
+#school-presence-display .timeline li {grid-template-columns:78px 1fr}
+#school-presence-display .connected .board {margin-top:16px}
+#school-presence-display .connected aside {margin-top:16px}
+#school-presence-display .connected #map {height:min(75vh,48vw)}
+#school-presence-display .connected #map .zone {cursor:default}
+@media(min-width:1051px) and (max-height:960px), (min-width:1051px) and (max-width:1500px) {
+  #school-presence-display .page {padding:16px 24px 8px}
+  #school-presence-display header {padding-bottom:12px}
+  #school-presence-display h1 {font-size:34px}
+  #school-presence-display .toolbar {margin:11px 0 14px;gap:12px}
+  #school-presence-display .transport button {min-height:38px;padding:0 12px;font-size:15px}
+  #school-presence-display main {column-gap:16px}
+  #school-presence-display .board-head, #school-presence-display aside {padding:12px 16px}
+  #school-presence-display .address {top:15px;right:16px;font-size:14px}
+  #school-presence-display .board-head h2,#school-presence-display .search {font-size:20px}
+  #school-presence-display .board-head p {font-size:14px}
+  #school-presence-display .legend {padding:10px 16px;gap:8px 18px}
+  #school-presence-display .room-row,#school-presence-display .person-row {min-height:36px;font-size:15px;padding:6px 0}
+  #school-presence-display .panel-title {font-size:17px;margin:10px 0 6px}
+  #school-presence-display #map {height:clamp(378px,calc(100dvh - 377px),min(635px,39vw))}
+  #school-presence-display .queue-notice {margin-top:7px;padding:0 13px}
+  #school-presence-display .queue-head {padding:5px 0}
+  #school-presence-display .queue-route {min-height:28px;padding:3px 0}
+  #school-presence-display .alert {margin-top:5px;padding:4px 10px}
+  #school-presence-display .kv span,#school-presence-display .kv b {padding:2px 0}
+}
+@media(max-width:1050px) {
+  #school-presence-display .page {padding:16px}
+  #school-presence-display h1 {font-size:30px}
+  #school-presence-display .stat {padding:0 12px;min-width:0!important}
+  #school-presence-display .stat strong {font-size:17px}
+  #school-presence-display .transport button {font-size:14px;padding:0 8px;min-height:38px}
+  #school-presence-display .toolbar {gap:9px;margin:12px 0}
+  #school-presence-display #seek {min-width:95px}
+  #school-presence-display .address {position:static;display:block;font-size:14px;margin:4px 0}
+  #school-presence-display main {grid-template-columns:minmax(0,1fr) 276px;column-gap:10px}
+  #school-presence-display aside,#school-presence-display .board-head {padding:12px}
+  #school-presence-display #map {height:auto;aspect-ratio:1.65}
+  #school-presence-display .legend {padding:9px;gap:9px}
+  #school-presence-display .swatch {font-size:14px;gap:4px}
+  #school-presence-display .room-row,#school-presence-display .person-row {min-height:36px;font-size:14px;padding:6px 0}
+  #school-presence-display .person-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #school-presence-display .board-head h2,#school-presence-display .search {font-size:19px}
+}
+@media(max-width:810px) {
+  #school-presence-display .page {padding:12px}
+  #school-presence-display main {display:flex;flex-direction:column;align-items:stretch}
+  #school-presence-display .map-status {order:1}
+  #school-presence-display aside {order:2;margin-top:12px}
+  #school-presence-display .transport {gap:6px}
+  #school-presence-display .transport button {padding:0 8px;font-size:14px;gap:5px}
+  #school-presence-display header {gap:12px;padding-bottom:10px}
+  #school-presence-display .stat {padding:0 8px}
+  #school-presence-display .stat span {font-size:12px}
+  #school-presence-display .stat strong {font-size:15px}
+  #school-presence-display .board-head p {font-size:14px}
+  #school-presence-display .transport {display:grid;grid-template-columns:1fr 1.3fr;flex:1 0 100%}
+  #school-presence-display .transport .primary {min-width:0}
+  #school-presence-display .speeds button {height:30px;min-width:40px}
+  #school-presence-display .legend {display:grid;grid-template-columns:1.25fr 1fr}
+  #school-presence-display .swatch {font-size:13px}
+  #school-presence-display .person-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+@media(min-width:1501px) and (min-height:961px) {
+  #school-presence-display .room-row,#school-presence-display .person-row {min-height:48px}
+}
+#school-presence-display .stat:first-child {min-width:170px}
+#school-presence-display .queue-count {color:var(--sf-ink)}
+#school-presence-display .person-grid button.wait {color:#824909;border-color:#a15c00}
+@media(min-width:1051px) and (max-width:1220px) {
+  #school-presence-display #seek {max-width:20vw}
+}
+
+@media (min-width:601px) and (max-height:850px), (min-width:601px) and (max-width:1200px){
+  #school-presence-display .zid {font-size:21px}
+  #school-presence-display .zid .area {font-size:18px}
+  #school-presence-display .tag {r:7px}
+}
+@media (max-width:600px){
+  #school-presence-display #map,#school-presence-display .connected #map {height:auto;aspect-ratio:672/981}
+  #school-presence-display .zid {font-size:23px}
+  #school-presence-display .tag {r:7.5px}
+  #school-presence-display .swatch i {flex-shrink:0}
+  #school-presence-display .queue-notice {padding:0 12px}
+  #school-presence-display .queue-path {gap:4px}
+  #school-presence-display .queue-route {font-size:14px}
+}
