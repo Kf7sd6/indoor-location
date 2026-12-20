@@ -339,7 +339,8 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Space'){e.preventDefault();$('btnPlay').click()}
  if(e.code==='Escape')$('back').click();
 });
-let poll,expiry,controller,revision=0;
+const POLL_MS=700;
+let poll,controller,lastReading,revision=0;
 function showReading(rec,message){
   const zone=rec?.zone||null;
   liveZone=zone;byId('rooms').innerHTML=Floor.background({},zone,true,narrow.matches);
@@ -352,41 +353,44 @@ function showReading(rec,message){
       dt.textContent=label;dd.textContent=value;$('reading').append(dt,dd);
     }
   }
-  byId('instruction').textContent=rec?'Метка на связи. Обновление раз в минуту.':'Обновление раз в минуту.';
+  byId('instruction').textContent='Последнее известное положение · опрос каждые 0,7 с';
 }
 async function refresh(){
-  if(!active)return;
+  if(!active || document.hidden || controller)return;
   const request=++revision;
-  controller?.abort();
-  controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),7000);
+  const current=controller=new AbortController();
+  const timeout=setTimeout(()=>current.abort(),7000);
   try{
-    const result=await fetch('/api/events',{cache:'no-store',signal:controller.signal});
+    const result=await fetch('/api/events',{cache:'no-store',signal:current.signal});
     if(!result.ok)throw Error('API');
     const data=await result.json();
     if(request!==revision)return;
     const rec=Block.device(data);
-    clearTimeout(expiry);
-    showReading(rec,rec?'':'Нет активной метки');
-    if(rec)expiry=setTimeout(()=>{if(active)showReading(null,'Нет свежих данных')},Math.min(60000,Math.max(0,60000-(Date.now()-rec.time))));
+    if(rec)lastReading=rec;
+    showReading(lastReading,lastReading?'':'Нет данных метки');
+    if(!rec && lastReading)byId('instruction').textContent='Нет новых данных · последнее известное положение';
   }catch(error){
     if(request!==revision)return;
-    clearTimeout(expiry);
-    showReading(null,error.message==='Для стенда нужен один ID'?'Выберите ID на сервере':'Нет связи с сервером');
-  }finally{clearTimeout(timeout)}
+    const message=error.message==='Для стенда нужен один ID'?'Выберите ID на сервере':'Нет связи с сервером';
+    showReading(lastReading,lastReading?'':message);
+    if(lastReading)byId('instruction').textContent=message+' · последнее известное положение';
+  }finally{
+    clearTimeout(timeout);
+    if(controller===current)controller=null;
+  }
 }
 
 function switchMode(real){
  if(active===real)return;
  active=real;pause();revision++;controller?.abort();
- clearInterval(poll);clearTimeout(expiry);
+ clearInterval(poll);controller=null;
  $('simMode').setAttribute('aria-pressed',String(!real));$('realMode').setAttribute('aria-pressed',String(real));
  document.querySelector('main').classList.toggle('connected',real);
  for(const id of ['legend','simInfo','toolbar','stats'])$(id).hidden=real;
  document.querySelector('.map-status').hidden=real;
  $('people').style.display=real?'none':'';$('tagInfo').hidden=!real;
  if(real){
-  showReading(null,'Получение данных…');refresh();poll=setInterval(refresh,60000);
+  showReading(null,'Получение данных…');refresh();poll=setInterval(refresh,POLL_MS);
  }else{
   zoneKey='';$('instruction').textContent='Выберите точку или помещение на плане. Бирюзовым отмечены движущиеся люди.';renderPanels();
  }

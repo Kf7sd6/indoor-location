@@ -156,8 +156,8 @@ function readRows(data,now=Date.now()){
  let byId=new Map();
  for(const x of data){
   if(!x||typeof x.id!=='string'||!/^[A-Za-z0-9_-]{1,24}$/.test(x.id)||!Number.isFinite(x.time)||!(x.zone===null||typeof x.zone==='string')||!(x.rssi===null||Number.isInteger(x.rssi)&&x.rssi>=-127&&x.rssi<=0))throw Error('Проверьте поля id, zone, rssi и time');
-  if(now-x.time>=60000)continue;
-  if(!byId.has(x.id)||byId.get(x.id).time<x.time)byId.set(x.id,{id:x.id,time:x.time,zone:Object.hasOwn(Z,x.zone)?x.zone:null,rssi:x.rssi,unknown:x.zone!==null&&!Object.hasOwn(Z,x.zone)});
+  const zone=x.zone==='toilet'?'wc2':x.zone;
+  if(!byId.has(x.id)||byId.get(x.id).time<x.time)byId.set(x.id,{id:x.id,time:x.time,zone:Object.hasOwn(Z,zone)?zone:null,rssi:x.rssi,unknown:x.zone!==null&&!Object.hasOwn(Z,zone)});
  }
  return [...byId.values()];
 }
