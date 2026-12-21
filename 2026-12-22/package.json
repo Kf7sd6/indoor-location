@@ -1,0 +1,1 @@
+{"name":"presence-map","private":true,"scripts":{"start":"node server.cjs","test":"node --test test.cjs"}}
