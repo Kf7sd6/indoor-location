@@ -1,0 +1,7 @@
+firmware/src/private.h
+.pio/
+node_modules/
+*.bin
+*.elf
+.env*
+__pycache__/

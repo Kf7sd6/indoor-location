@@ -1,0 +1,6 @@
+#pragma once
+constexpr char hotspot[] = "YOUR_2G_NETWORK";
+constexpr char hotspotPassword[] = "YOUR_WIFI_PASSWORD";
+constexpr char uploadKey[] = "REPLACE_WITH_SERVER_UPLOAD_KEY";
+constexpr char trackerUrl[] = "wss://your-server.example/tracker";
+constexpr char password[] = "CHANGE_LOCAL_AP_PASSWORD";

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru" data-api="events">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта присутствия · Блок 551–556</title>
+  <link rel="stylesheet" href="/block/style.css">
+</head>
+<body>
+<div id="school-presence-display" lang="ru">
+<div class="page">
+    <header>
+      <h1>Карта присутствия</h1>
+      <div class="stats" id="stats" aria-label="Сводка"></div>
+    <div class="speeds" id="modes" hidden><button type="button" id="simMode" aria-pressed="true">Симуляция</button><button type="button" id="realMode">Метка ESP32</button></div>
+    </header>
+    <div id="toolbar" class="toolbar" role="group" aria-label="Управление симуляцией">
+      <div class="transport">
+        <button id="btnPlay" class="primary" type="button"><svg class="ui-icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5 19 12 7 19.5Z"/></svg><svg class="ui-icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5v14m8-14v14"/></svg><span id="playLabel">Пуск</span></button>
+        <button id="btnStep" type="button"><svg class="ui-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 5 10 7-10 7zM19 5v14"/></svg><span>Шаг на 1 секунду</span></button>
+        <button id="btnReset" type="button"><svg class="ui-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 8 6-8 6zM11 6l8 6-8 6zM21 6v12"/></svg><span>В конец</span></button>
+        <button id="btnRestart" type="button"><svg class="ui-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg><span>Начать заново</span></button>
+      </div>
+      <div class="speeds" id="speeds" role="group" aria-label="Скорость воспроизведения"></div>
+      <input id="seek" type="range" min="0" max="750" step="1" value="0" aria-label="Время симуляции">
+    </div>
+    <main>
+      <section class="board" aria-labelledby="map-title">
+        <div class="board-head">
+          <h2 id="map-title">План блока 551–556</h2>
+          <span class="address">УрФУ · Общежитие № 7</span>
+          <p id="instruction">Выберите точку или помещение на плане. Бирюзовым отмечены движущиеся люди.</p>
+        </div>
+        <div class="plans" id="plans"><svg xmlns="http://www.w3.org/2000/svg" id="map" aria-label="Общежитие № 7 УрФУ, блок 551–556">
+            <g id="rooms"></g><g id="people"></g>
+          </svg></div>
+        <div id="legend" class="legend" aria-label="Заполненность помещений">
+          <span class="swatch"><i class="empty"></i>Пусто</span>
+          <span class="swatch"><i class="ok"></i>Норма</span>
+          <span class="swatch"><i class="warn"></i>Близко к порогу</span>
+          <span class="swatch"><i class="over"></i>Перегрузка</span>
+        </div>
+      </section>
+      <aside id="aside" aria-label="Помещения и люди">
+        <div id="simInfo">
+        <label class="search" for="search">Поиск по карте</label>
+        <div class="search-field"><svg class="ui-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Метка или помещение" autocomplete="off"></div>
+        <button type="button" id="back" hidden>← К помещениям</button>
+        <div id="detail"></div>
+        <div id="roster"></div>
+      </div>
+        <section id="tagInfo" hidden>
+          <form id="login"><label for="secret">Ключ доступа к метке</label>
+            <input id="secret" type="password" required autocomplete="off">
+            <button type="submit" class="primary">Подключить</button>
+          </form>
+          <button type="button" id="logout" hidden>Отключить метку</button>
+          <h2>Метка ESP32</h2>
+          <p class="who" id="tagRoom" aria-live="polite"></p>
+          <div class="kv" id="reading"></div>
+          <p class="meta">По данным метки определяется помещение. Координаты внутри помещения неизвестны.</p>
+        </section>
+      </aside>
+      <div class="map-status" role="status">
+        <section class="queue-notice" id="queueNotice" aria-labelledby="queueTitle" hidden>
+          <div class="queue-head">
+            <h3 id="queueTitle">Очередь у прохода</h3>
+            <span>Ожидают</span>
+          </div>
+          <ul class="queue-routes" id="queueRoutes"></ul>
+        </section>
+        <div id="alerts"></div>
+      </div>
+    </main>
+  </div>
+</div>
+  <script src="/block/model.js"></script>
+  <script src="/block/map.js"></script>
+  <script src="/block/app.js"></script>
+</body>
+</html>
