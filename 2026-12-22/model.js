@@ -32,27 +32,51 @@ class Simulation {
  constructor(real=[],over=false,now=Date.now()){
   this.tags=[];
   this.over=over;
+  this.rotate(now);
   for(let i=1;i<=16;i++){
-   const choices=rooms.filter(r=>this.free(r.id,real));
-   if(!choices.length)break;
+   const zone=this.destination(real);
+   if(!zone)break;
    const tag={id:'V-'+String(i).padStart(2,'0'),moves:[],virtual:true};
-   enter(tag,over&&i<=4?'554':pick(choices).id,now);
+   enter(tag,zone,now);
    tag.next=now+1000+i*620;
    this.tags.push(tag);
   }
  }
- free(id,real){
-  const count=list=>list.filter(t=>t.zone===id).length;
-  return count(this.tags)<Z[id].limit-Math.max(1,count(real));
+ // Меняем цели, а не позиции. Все переходы по-прежнему проходят через коридор.
+ rotate(now){
+  const pool=rooms.filter(r=>r.type==='room').map(r=>r.id);
+  const other=(...ids)=>pick(pool.filter(id=>!ids.includes(id)));
+  this.red=this.over?'554':this.yellow||pick(pool);
+  this.yellow=other(this.red,this.empty);
+  this.empty=other(this.red,this.yellow);
+  this.rotateAt=now+35000;
+ }
+ target(id){
+  const k=Z[id].limit;
+  if(id===this.red)return k+1;
+  if(id===this.yellow)return Math.ceil(k*.8);
+  return id===this.empty?0:k-1;
+ }
+ count(id,real){
+  return this.tags.filter(t=>t.zone===id).length+real.filter(t=>t.zone===id).length;
+ }
+ destination(real){
+  const available=id=>this.count(id,real)<this.target(id);
+  for(const id of [this.red,this.yellow])if(available(id))return id;
+  return pick(graph.hall.filter(available));
  }
  tick(real,now=Date.now()){
+  if(now>=this.rotateAt)this.rotate(now);
   let changed=false;
   for(const t of this.tags){
-   if(t.next>now || (this.over && t.zone==='554'))continue;
-   const options=graph[t.zone].filter(id=>this.free(id,real));
-   if(!options.length)continue;
-   enter(t,pick(options),now);
-   t.next=now+(t.zone==='hall'?2500:7500)*(1+Math.random()*1.7);
+   if(t.next>now)continue;
+   const id=t.zone;
+   if((id===this.red||id===this.yellow)&&this.count(id,real)<=this.target(id))continue;
+   const next=id==='hall'?this.destination(real):
+    this.count('hall',real)<this.target('hall')?'hall':null;
+   if(!next)continue;
+   enter(t,next,now);
+   t.next=now+(next==='hall'?2200:6500)*(1+Math.random()*1.5);
    changed=true;
   }
   return changed;

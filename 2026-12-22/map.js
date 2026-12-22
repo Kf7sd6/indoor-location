@@ -41,10 +41,8 @@ const Floor = (B=>{
    return '<text class="zid" text-anchor="middle" x="'+px+'" y="'+py+'">'+(name||z.short)+'</text>';
   }
   const [u,y,title]=anchors[z.id],x=u*scale;
-  const area=z.area.toLocaleString('ru')+' м²';
-  const value=live?(active?'ESP32':''):area;
   return '<text class="zid" x="'+x+'" y="'+y+'" text-anchor="'+(title?'middle':'start')+'">'+
-    (title||z.short)+(value?'<tspan class="area" '+(title?'x="'+x+'" dy="22"':'dx="10"')+'>'+value+'</tspan>':'')+'</text>';
+    (title||z.short)+'</text>';
  }
  const gradient=(id,color)=>'<radialGradient id="glow-'+id+'"><stop stop-color="'+color+'" stop-opacity=".85"/><stop offset=".44" stop-color="'+color+'" stop-opacity=".52"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient>';
  const definitions=transform=>'<defs>'+gradient('warn',palette.warn.stroke)+gradient('over',palette.over.stroke)+
@@ -58,8 +56,12 @@ const Floor = (B=>{
    const aria=live?'':' role="button" tabindex="0" aria-label="'+z.name+info+'"';
    let s='<g data-zone="'+z.id+'"'+(live?'':' data-state="'+state+'"')+'>'+
     '<path class="zone"'+aria+' fill="'+p.fill+'" d="'+shape(z)+'"><title>'+z.name+info+'</title></path>';
-   if(p.stroke)s+='<path pointer-events="none" fill="none" stroke="'+p.stroke+'" stroke-width="'+p.width+'" '+(p.dash?'stroke-dasharray="'+p.dash+'" ':'')+'d="'+inset(z,5)+'"/>';
-   if(focus)s+='<path pointer-events="none" fill="none" stroke="#0f6e73" stroke-width="2.6" d="'+inset(z,10)+'"/>';
+   if(p.stroke){
+    const outline=(color,width)=>'<path pointer-events="none" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+(p.dash?'stroke-dasharray="'+p.dash+'" ':'')+'d="'+inset(z,7)+'"/>';
+    if(state!=='empty')s+=outline('var(--rim)',7);
+    s+=outline('var(--'+state+')',state==='empty'?2.6:4.5);
+   }
+   if(focus)s+='<path pointer-events="none" fill="none" stroke="var(--focus)" stroke-width="3" d="'+inset(z,14)+'"/>';
    if(live && focus){
     const [x,y,w,h]=z.box;
     const xy=[x+w/2,y+h/2];
@@ -72,8 +74,8 @@ const Floor = (B=>{
    return s+'</g>';
   }).join('');
   return frames[Number(portrait)]+surfaces+
-   '<path pointer-events="none" d="'+wall+'" stroke="#160C0D" stroke-width="3.3" stroke-linecap="square" fill="none"/>'+
-   '<path d="'+doors+'" pointer-events="none" stroke="#fffdf9" stroke-width="6" fill="none"/></g>'+
+   '<path pointer-events="none" d="'+wall+'" stroke="var(--wall)" stroke-width="3.3" stroke-linecap="square" fill="none"/>'+
+   '<path d="'+doors+'" pointer-events="none" stroke="var(--door)" stroke-width="6" fill="none"/></g>'+
    B.zones.map(z=>caption(z,live,z.id===selection,portrait)).join('')+
    (portrait?'<g fill="#0f6e73" pointer-events="none"><text class="zid" x="14" y="188">Вход</text><path d="M12 208H104m-10 -9 10 9 -10 9" fill="none" stroke="#0f6e73" stroke-width="3"/></g>':
    '<g fill="#0f6e73" pointer-events="none"><text class="zid" x="243" y="630" text-anchor="middle">Вход</text>'+

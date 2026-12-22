@@ -39,7 +39,6 @@ section{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;backgr
 #expand{border-left:1px solid var(--line)}
 #map{display:block;width:96%;height:calc(100% - 120px);margin:56px auto 0;touch-action:none;user-select:none;overflow:visible}
 .zid{font:700 18px "Manrope","Segoe UI",sans-serif;fill:#160C0D;pointer-events:none}
-.zid .area{font-size:16px;font-weight:500;fill:#514a42}
 [data-theme=dark] #plan>g:last-child .zid{fill:var(--ink)}
 [data-theme=dark] #plan>g:last-child path{stroke:#5be3cf}
 .zone,[data-tag]{cursor:pointer}
@@ -130,3 +129,20 @@ time{font-variant-numeric:tabular-nums}
 @media(max-width:570px) and (orientation:portrait){
  .zid{font-size:21px}
 }
+
+/* Состояние помещения передаётся и заливкой, и рисунком контура. */
+#map{
+ --room:#EDEBEE;--vacant:#D0D0D0;--wall:#160C0D;--door:#fff;
+ --empty:#666666;--warn:#F4D654;--over:#DA6263;--rim:#1D0B09;
+ --caption:#160C0D;--focus:#0f6e73
+}
+[data-theme=dark] #map{
+ --room:color-mix(in srgb,#5E696F 76%,var(--base));
+ --vacant:color-mix(in srgb,#5E696F 26%,var(--base));
+ --wall:#D0D0D0;--door:#1c212c;--caption:#fff;--focus:#64f5df;
+ --empty:color-mix(in srgb,#666 50%,#D0D0D0)
+}
+#map .zone{fill:var(--room)}
+#map [data-state=empty] .zone{fill:var(--vacant)}
+#plan>.zid{fill:var(--caption)}
+[data-theme=dark] .selected .ring{stroke:white}

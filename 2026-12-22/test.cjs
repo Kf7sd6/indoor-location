@@ -4,14 +4,21 @@ const test=require('node:test')
 const {Simulation,Z,graph}=require('./model')
 const {once}=require('node:events')
 const WS=require('./vendor/ws')
-test('Граф и резерв места',()=>{
+test('Граф, четыре состояния и лимиты демонстрации',()=>{
  const sim=new Simulation([],false,0)
+ const {state}=require('./model')
+ const states=()=>new Set(Object.values(Z).map(z=>state(sim.count(z.id,[]),z.limit)))
+ assert.equal(states().size,4)
+ let simultaneous=0
  for(let i=1;i<=5000;i++){
   const prev=sim.tags.map(t=>t.zone)
   sim.tick([],i*500)
   sim.tags.forEach((t,j)=>assert(t.zone===prev[j]||graph[prev[j]].includes(t.zone)))
-  for(const z of Object.values(Z))assert(sim.tags.filter(t=>t.zone===z.id).length<z.limit)
+  if(states().size===4)simultaneous++
+  for(const z of Object.values(Z))assert(sim.count(z.id,[])<=z.limit+(z.type==='room'?1:-1))
  }
+ assert(simultaneous>3000)
+ for(const portrait of [true,false])assert(!require('./map').background({},null,false,portrait).includes('м²'))
  assert.equal(new Simulation([],true).tags.filter(t=>t.zone==='554').length,4)
 })
 test('Открытый просмотр, защищённая запись, история и отключение',async t=>{
