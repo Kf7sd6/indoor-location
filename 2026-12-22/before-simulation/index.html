@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта присутствия — прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">
+      <p class="eyebrow">Общежитие №2 · имитация меток</p>
+      <h1>Карта присутствия</h1>
+      <p class="lede">Общежитие №2, этажи 8 и 9. У каждой метки свой ID: система показывает конкретного человека и помещение, в котором он находится.</p>
+    </div>
+    <div class="toolbar">
+      <div class="scenarios" id="scenarios"></div>
+      <div class="transport">
+        <button id="btnPlay" class="primary" type="button">Пуск</button>
+        <button id="btnStep" type="button">Шаг 1 с</button>
+        <div class="speeds" id="speeds"></div>
+        <button id="btnReset" type="button">Сначала</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <main>
+    <div class="board">
+      <div class="plans" id="plans"></div>
+      <p class="note">План общежития №2 схематичный, по фото планов эвакуации: стены, коридор, комнаты, лифты, лестница. Лестницы и лифты — элементы плана, а не зоны присутствия. Точка внутри помещения — схема, а не координата с точностью 2 м.</p>
+    </div>
+    <aside id="aside">
+      <label class="search">
+        <span>Найти человека</span>
+        <input id="search" type="search" placeholder="ID, например A-003" autocomplete="off">
+      </label>
+      <div id="detail"></div>
+      <div id="roster"></div>
+      <div id="legend"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Этажи 8 и 9 — частичный охват: на схеме 8 этажа коридор продолжается за правый край фото; лестница видна в левом верхнем углу, обрезана краем кадра. Зоны присутствия: «Коридор А1», «826», «Коридор А2», «917» — эти же имена записываются на плате ESP32.</p>
+    <p>Приёмники и метки не подключены. В каждом помещении стоит воображаемый ESP32, на человеке — BLE-метка. По уровню сигнала выбирается помещение.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
