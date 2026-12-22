@@ -1,0 +1,4 @@
+src/private.h
+src/radio_keys.h
+.pio/
+src/generated.h
