@@ -2,6 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Геометки · Блок 551–556</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem('geo-theme')==='light'?'light':'dark'</script>
 <link rel="stylesheet" href="/style.css">
 </head><body>
 <header>
@@ -9,14 +10,29 @@
 <h1>Геометки</h1><span class="block">Блок 551–556</span>
 <div class="controls">
 <button id="play" aria-pressed="false">Симуляция</button>
-<details id="settings"><summary aria-label="Сценарий симуляции">⌄</summary>
+<details id="settings"><summary aria-label="Сценарий симуляции"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="menu"><button data-mode="normal">Обычный режим</button><button data-mode="over">Перегрузка в 554</button></div></details>
 </div>
 <button id="history" aria-label="История меток" title="История меток"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg></button>
+<button id="theme" aria-label="Сменить тему">
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/></svg>
+</button>
 </header>
 <main>
-<section><svg id="map" aria-label="План блока 551–556"><g id="plan"></g><g id="dots"></g></svg></section>
-<aside><div id="top"></div><div id="list"></div></aside>
+<section id="field">
+<div id="status" role="status">Подключение…</div>
+<svg id="map" aria-label="План блока 551–556"><g id="plan"></g><g id="dots"></g></svg>
+<div id="zoom">
+<button id="minus" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="fit" aria-label="Вернуть исходный масштаб">100%</button>
+<button id="plus" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="expand" aria-label="Развернуть карту"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</div></section>
+<aside id="panel">
+<button id="handle" aria-label="Изменить высоту панели" aria-expanded="false"></button>
+<div id="top"></div>
+<label id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Поиск по имени или ID" aria-label="Поиск по имени или ID"></label><div id="list"></div></aside>
 </main>
 <script src="/model.js"></script><script src="/map.js"></script><script src="/app.js"></script>
 </body></html>
